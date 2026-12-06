@@ -156,10 +156,10 @@ function App() {
             Guidance after an online scam
           </div>
           <h1 className="max-w-[620px] text-[48px] leading-[1.02] tracking-[-0.045em] text-ink sm:text-[62px] lg:text-[72px]">
-            A clear next step after an online scam.
+            Lost money to an online scam?
           </h1>
           <p className="mt-6 max-w-[550px] text-lg leading-8 text-muted md:text-xl">
-            Organize what happened, secure your accounts, and understand where to report a scam or ask about a payment dispute. No recovery is guaranteed.
+            Find practical guidance for investment fraud, crypto, romance, and phishing. Preserve evidence, secure your accounts, and contact official reporting or payment-dispute channels. Refunds are not guaranteed.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Link
@@ -182,7 +182,23 @@ function App() {
 
         <div className="relative mx-auto w-full max-w-[560px] lg:mx-0 lg:ml-auto">
           <figure>
-            <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1400&q=85" alt="A person reviewing paperwork at a desk" className="aspect-[4/3.5] w-full object-cover" />
+            <div className="grid grid-cols-2 gap-3">
+              <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1400&q=85" alt="A person reviewing paperwork at a desk" className="col-span-2 aspect-[16/9] w-full object-cover" />
+              <img
+                src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=700&q=85"
+                alt="A person working at a laptop"
+                loading="lazy"
+                decoding="async"
+                className="aspect-[4/3] w-full object-cover"
+              />
+              <img
+                src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=700&q=85"
+                alt="A customer making a card payment"
+                loading="lazy"
+                decoding="async"
+                className="aspect-[4/3] w-full object-cover"
+              />
+            </div>
             <figcaption className="mt-3 border-t border-line pt-3 text-sm text-muted">Keep records. Use official channels. Make decisions at your own pace.</figcaption>
           </figure>
         </div>
@@ -247,28 +263,6 @@ function App() {
               <h2 className="text-4xl leading-tight text-ink sm:text-5xl">Guidance for common online scams.</h2>
             </div>
             <p className="leading-7 text-muted">Learn how to document what happened and where to ask about reporting or disputes. Recovery is never guaranteed.</p>
-          </div>
-          <div className="mb-9 grid items-end gap-5 md:grid-cols-[1.25fr_.75fr]">
-            <figure>
-              <img
-                src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=85"
-                alt="A person working at a laptop"
-                loading="lazy"
-                decoding="async"
-                className="aspect-[16/9] w-full object-cover"
-              />
-              <figcaption className="mt-3 border-t border-line pt-3 text-sm text-muted">Save messages, emails, and transaction records.</figcaption>
-            </figure>
-            <figure className="md:pb-6">
-              <img
-                src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=900&q=85"
-                alt="A customer making a card payment"
-                loading="lazy"
-                decoding="async"
-                className="aspect-[4/3] w-full object-cover"
-              />
-              <figcaption className="mt-3 border-t border-line pt-3 text-sm text-muted">Ask your payment provider about available options.</figcaption>
-            </figure>
           </div>
           <div className="grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
             {[
