@@ -1,11 +1,13 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import {
   ArrowRight,
   Check,
-  ChevronDown,
+  Globe2,
+  MessageCircle,
   Menu,
   ShieldCheck,
   Sparkles,
+  Send,
   X,
 } from 'lucide-react'
 
@@ -45,6 +47,41 @@ function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [email, setEmail] = useState('')
   const [submitted, setSubmitted] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+  const [activeSection, setActiveSection] = useState('')
+  const [footerEmail, setFooterEmail] = useState('')
+  const [footerSubmitted, setFooterSubmitted] = useState(false)
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24)
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]
+        if (visible) setActiveSection(visible.target.id)
+      },
+      { rootMargin: '-20% 0px -55%', threshold: [0.1, 0.25, 0.5] },
+    )
+
+    document.querySelectorAll('#how-it-works, #refund-types, #stories').forEach((section) => {
+      observer.observe(section)
+    })
+
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') setMenuOpen(false)
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('keydown', onKeyDown)
+    onScroll()
+
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('keydown', onKeyDown)
+    }
+  }, [])
 
   const submit = (event) => {
     event.preventDefault()
@@ -53,24 +90,66 @@ function App() {
 
   return (
     <main className="overflow-hidden bg-[#f6f4ee]">
-      <header className="relative z-30 mx-auto flex max-w-[1180px] items-center justify-between px-5 py-5 md:px-8">
-        <Logo />
-        <nav className="hidden items-center gap-8 text-[15px] font-semibold text-[#3d3d35] md:flex">
-          <a href="#how-it-works" className="hover:text-black">How it works</a>
-          <a href="#refund-types" className="hover:text-black">What we find</a>
-          <a href="#stories" className="hover:text-black">Success stories</a>
-        </nav>
-        <button onClick={() => document.querySelector('#claim')?.scrollIntoView()} className="hidden rounded-full bg-[#202018] px-5 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-black md:block">
-          Check your refund
-        </button>
-        <button onClick={() => setMenuOpen(!menuOpen)} className="grid h-11 w-11 place-items-center rounded-full border border-[#d8d5cb] md:hidden" aria-label="Toggle menu">
-          {menuOpen ? <X size={20} /> : <Menu size={20} />}
-        </button>
+      <header className={`sticky top-0 z-50 transition-all duration-300 ${scrolled ? 'pt-2' : 'pt-0'}`}>
+        <div className={`mx-auto max-w-[1180px] px-3 transition-all duration-300 md:px-6 ${scrolled ? 'pb-2' : 'pb-0'}`}>
+          <div className={`flex items-center justify-between rounded-[24px] px-4 transition-all duration-300 md:px-5 ${scrolled ? 'border border-white/70 bg-[#f6f4ee]/90 py-3 shadow-[0_10px_35px_rgba(32,32,24,.08)] backdrop-blur-xl' : 'py-5'}`}>
+            <Logo />
+            <nav className="hidden items-center gap-1 rounded-full border border-[#e1ded4] bg-white/70 p-1 md:flex" aria-label="Primary navigation">
+              {[
+                ['How it works', 'how-it-works'],
+                ['What we find', 'refund-types'],
+                ['Success stories', 'stories'],
+              ].map(([label, id]) => (
+                <a
+                  key={id}
+                  href={`#${id}`}
+                  className={`rounded-full px-4 py-2.5 text-[14px] font-bold transition ${activeSection === id ? 'bg-[#202018] text-white' : 'text-[#5e5e54] hover:bg-[#eceae1] hover:text-black'}`}
+                >
+                  {label}
+                </a>
+              ))}
+            </nav>
+            <button
+              onClick={() => document.querySelector('#claim')?.scrollIntoView({ behavior: 'smooth', block: 'center' })}
+              className="hidden items-center gap-2 rounded-full bg-[#202018] px-5 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-[#ff7043] md:flex"
+            >
+              Check your refund <ArrowRight size={16} />
+            </button>
+            <button
+              onClick={() => setMenuOpen(!menuOpen)}
+              className="grid h-11 w-11 place-items-center rounded-full border border-[#d8d5cb] bg-white transition hover:border-[#202018] md:hidden"
+              aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={menuOpen}
+            >
+              {menuOpen ? <X size={20} /> : <Menu size={20} />}
+            </button>
+          </div>
+        </div>
         {menuOpen && (
-          <nav className="absolute left-5 right-5 top-[76px] flex flex-col gap-2 rounded-3xl border border-[#dedbd1] bg-white p-3 shadow-xl md:hidden">
-            {['How it works', 'What we find', 'Success stories'].map((item, index) => (
-              <a key={item} onClick={() => setMenuOpen(false)} href={index === 0 ? '#how-it-works' : index === 1 ? '#refund-types' : '#stories'} className="rounded-2xl px-4 py-3 font-semibold hover:bg-[#f6f4ee]">{item}</a>
+          <nav className="mx-5 rounded-[28px] border border-[#dedbd1] bg-white p-3 shadow-[0_24px_60px_rgba(32,32,24,.16)] md:hidden" aria-label="Mobile navigation">
+            {[
+              ['How it works', 'how-it-works'],
+              ['What we find', 'refund-types'],
+              ['Success stories', 'stories'],
+            ].map(([label, id]) => (
+              <a
+                key={id}
+                onClick={() => setMenuOpen(false)}
+                href={`#${id}`}
+                className={`mb-1 flex items-center justify-between rounded-2xl px-4 py-3.5 font-bold last:mb-0 ${activeSection === id ? 'bg-[#e8edda] text-[#202018]' : 'text-[#55554d] hover:bg-[#f6f4ee]'}`}
+              >
+                {label} <ArrowRight size={17} />
+              </a>
             ))}
+            <button
+              onClick={() => {
+                setMenuOpen(false)
+                document.querySelector('#claim')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+              }}
+              className="mt-2 flex w-full items-center justify-center gap-2 rounded-2xl bg-[#ff7043] px-4 py-3.5 font-bold text-white"
+            >
+              Check your refund <ArrowRight size={17} />
+            </button>
           </nav>
         )}
       </header>
@@ -215,33 +294,81 @@ function App() {
         </div>
       </section>
 
-      <footer className="bg-[#202018] px-5 pb-8 pt-14 text-white md:px-8">
+      <footer className="bg-[#202018] px-5 pb-8 pt-16 text-white md:px-8 md:pt-20">
         <div className="mx-auto max-w-[1180px]">
-          <div className="grid gap-10 border-b border-[#414139] pb-12 sm:grid-cols-2 md:grid-cols-[1.5fr_1fr_1fr]">
+          <div className="grid gap-12 border-b border-[#414139] pb-14 md:grid-cols-[1.25fr_.55fr_.55fr_1fr]">
             <div>
               <Logo light />
-              <p className="mt-5 max-w-[360px] leading-7 text-[#aaa9a0]">Helping people recover money and make smarter financial decisions.</p>
-            </div>
-            <div>
-              <p className="mb-4 text-sm font-bold text-[#dfe7c2]">Explore</p>
-              <div className="flex flex-col gap-3 text-sm text-[#c4c4b9]">
-                <a href="#how-it-works">How it works</a>
-                <a href="#refund-types">Refund types</a>
-                <a href="#stories">Stories</a>
+              <p className="mt-5 max-w-[350px] leading-7 text-[#aaa9a0]">Helping people recover money and make smarter financial decisions.</p>
+              <div className="mt-7 flex gap-2">
+                {[
+                  [Globe2, 'Instagram'],
+                  [MessageCircle, 'X / Twitter'],
+                  [Send, 'LinkedIn'],
+                ].map(([Icon, label]) => (
+                  <a
+                    key={label}
+                    href="#"
+                    aria-label={label}
+                    className="grid h-10 w-10 place-items-center rounded-full border border-[#4c4c43] text-[#d7d7ce] transition hover:-translate-y-1 hover:border-[#dfe9c4] hover:bg-[#dfe9c4] hover:text-[#202018]"
+                  >
+                    <Icon size={17} />
+                  </a>
+                ))}
               </div>
             </div>
             <div>
-              <p className="mb-4 text-sm font-bold text-[#dfe7c2]">Company</p>
+              <p className="mb-5 text-sm font-bold text-[#dfe7c2]">Explore</p>
               <div className="flex flex-col gap-3 text-sm text-[#c4c4b9]">
-                <a href="#">About</a>
-                <a href="#">Privacy</a>
-                <a href="#">Terms</a>
+                <a className="transition hover:translate-x-1 hover:text-white" href="#how-it-works">How it works</a>
+                <a className="transition hover:translate-x-1 hover:text-white" href="#refund-types">Refund types</a>
+                <a className="transition hover:translate-x-1 hover:text-white" href="#stories">Stories</a>
               </div>
+            </div>
+            <div>
+              <p className="mb-5 text-sm font-bold text-[#dfe7c2]">Company</p>
+              <div className="flex flex-col gap-3 text-sm text-[#c4c4b9]">
+                <a className="transition hover:translate-x-1 hover:text-white" href="#">About</a>
+                <a className="transition hover:translate-x-1 hover:text-white" href="#">Privacy</a>
+                <a className="transition hover:translate-x-1 hover:text-white" href="#">Terms</a>
+              </div>
+            </div>
+            <div>
+              <p className="mb-3 text-sm font-bold text-[#dfe7c2]">Refund tips, monthly</p>
+              {footerSubmitted ? (
+                <div className="flex min-h-[52px] items-center gap-2 rounded-2xl bg-[#dfe9c4] px-4 text-sm font-bold text-[#3d4725]">
+                  <Check size={17} /> You’re on the list
+                </div>
+              ) : (
+                <form
+                  onSubmit={(event) => {
+                    event.preventDefault()
+                    if (footerEmail.trim()) setFooterSubmitted(true)
+                  }}
+                  className="flex rounded-full border border-[#4c4c43] p-1 focus-within:border-[#dfe9c4]"
+                >
+                  <label className="sr-only" htmlFor="footer-email">Email address</label>
+                  <input
+                    id="footer-email"
+                    type="email"
+                    required
+                    value={footerEmail}
+                    onChange={(event) => setFooterEmail(event.target.value)}
+                    placeholder="Email address"
+                    className="min-w-0 flex-1 bg-transparent px-4 text-sm text-white outline-none placeholder:text-[#929287]"
+                  />
+                  <button type="submit" aria-label="Subscribe" className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#dfe9c4] text-[#202018] transition hover:rotate-[-8deg] hover:bg-[#ff7043] hover:text-white">
+                    <ArrowRight size={17} />
+                  </button>
+                </form>
+              )}
             </div>
           </div>
-          <div className="flex flex-col gap-3 pt-7 text-xs text-[#929287] sm:flex-row sm:justify-between">
+          <div className="flex flex-col gap-4 pt-7 text-xs text-[#929287] sm:flex-row sm:items-center sm:justify-between">
             <p>© 2026 RefundHans. All rights reserved.</p>
-            <p>Built for Vercel <ChevronDown className="inline" size={12} /></p>
+            <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="flex items-center gap-2 self-start rounded-full border border-[#4c4c43] px-4 py-2 text-[#c4c4b9] transition hover:border-[#dfe9c4] hover:text-white sm:self-auto">
+              Back to top <ArrowRight className="-rotate-90" size={13} />
+            </button>
           </div>
         </div>
       </footer>
