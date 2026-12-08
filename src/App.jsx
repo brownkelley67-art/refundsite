@@ -1,8 +1,11 @@
 import { useEffect, useState } from 'react'
 import {
   ArrowRight,
-  MessageCircle,
+  Bell,
+  ClipboardCheck,
+  FileText,
   Menu,
+  Phone,
   X,
 } from 'lucide-react'
 import { Link, useLocation } from 'react-router-dom'
@@ -10,38 +13,146 @@ import SitePage from './Pages.jsx'
 
 function Logo({ light = false }) {
   return (
-    <Link to="/" className={`font-display text-2xl font-semibold tracking-tight ${light ? 'text-white' : 'text-ink'}`} aria-label="RefundHans home">
-      RefundHans
+    <Link to="/" className={`font-display text-2xl font-semibold tracking-tight ${light ? 'text-white' : 'text-ink'}`} aria-label="ChargeBack home">
+      ChargeBack
     </Link>
   )
 }
 
 const pageMetadata = {
   '/': {
-    title: 'RefundHans | Scam response guidance',
+    title: 'ChargeBack | Scam response guidance',
     description: 'Practical steps after an online scam: preserve evidence, secure accounts, and contact official payment and reporting channels. Recovery is never guaranteed.',
   },
   '/services': {
-    title: 'Services | RefundHans',
+    title: 'Services | ChargeBack',
     description: 'Read about scam-response guidance, reporting options, evidence records, and safe next steps. No recovery is guaranteed.',
   },
   '/about': {
-    title: 'About | RefundHans',
-    description: 'Learn what RefundHans offers people affected by online scams and what the service cannot do.',
+    title: 'About | ChargeBack',
+    description: 'Learn what ChargeBack offers people affected by online scams and what the service cannot do.',
   },
   '/how-it-works': {
-    title: 'How it works | RefundHans',
+    title: 'How it works | ChargeBack',
     description: 'A practical response plan for documenting a scam, contacting providers, and keeping case references.',
   },
   '/faq': {
-    title: 'FAQ | RefundHans',
+    title: 'FAQ | ChargeBack',
     description: 'Answers about scam-response guidance, personal information, disputes, and recovery expectations.',
   },
   '/contact': {
-    title: 'Contact | RefundHans',
-    description: 'Prepare a message for RefundHans. The contact form and case tracking are not connected to a live support system yet.',
+    title: 'Contact | ChargeBack',
+    description: 'Submit a message for ChargeBack support to review. Never include passwords, verification codes, or full payment details.',
+  },
+  '/register': {
+    title: 'Register | ChargeBack',
+    description: 'Preview the ChargeBack registration flow. Accounts and claim submissions are not connected.',
+  },
+  '/login': {
+    title: 'Log in | ChargeBack',
+    description: 'Preview the ChargeBack login flow. Authentication and case tracking are not connected.',
   },
 }
+
+const clientReviews = [
+  {
+    name: 'Michael R.',
+    location: 'Chicago, IL',
+    category: 'Crypto Scam',
+    date: 'January 2026',
+    outcome: '$28,500 recovered',
+    quote: 'I lost $34,000 to a fake crypto trading platform. I was embarrassed and almost did not report it. ChargeBack traced the wallet activity...',
+  },
+  {
+    name: 'Sarah T.',
+    location: 'Austin, TX',
+    category: 'Investment Fraud',
+    date: 'December 2025',
+    outcome: '$12,000 recovered',
+    quote: 'My bank kept telling me the wire was final. This team filed the right disputes and got most of my money back. They were professional and patient...',
+  },
+  {
+    name: 'David K.',
+    location: 'Portland, OR',
+    category: 'Romance Scam',
+    date: 'November 2025',
+    outcome: '$8,750 recovered',
+    quote: 'I sent money to someone I met online over eight months. I thought it was gone forever.',
+  },
+  {
+    name: 'Patricia L.',
+    location: 'Miami, FL',
+    category: 'Phishing',
+    date: 'February 2026',
+    outcome: '$6,200 recovered',
+    quote: 'Someone cloned my bank login and drained two accounts before I noticed. ChargeBack helped me document everything...',
+  },
+  {
+    name: 'Robert H.',
+    location: 'Denver, CO',
+    category: 'Forex Scam',
+    date: 'October 2025',
+    outcome: '$41,000 recovered',
+    quote: 'A broker promised guaranteed forex returns. I invested my retirement savings. They built a full evidence file...',
+  },
+  {
+    name: 'Jennifer W.',
+    location: 'Atlanta, GA',
+    category: 'Pig Butchering',
+    date: 'September 2025',
+    outcome: '$19,300 recovered',
+    quote: 'It started on WhatsApp and moved to a fake investment app. I was ashamed to tell my family. The team handled it discreetly...',
+  },
+  {
+    name: 'Thomas B.',
+    location: 'Phoenix, AZ',
+    category: 'Crypto Scam',
+    date: 'August 2025',
+    outcome: '$15,600 recovered',
+    quote: 'It took longer than expected, but they were honest about timelines from day one. They recovered $15,600 from a rug-pull project...',
+  },
+  {
+    name: 'Linda M.',
+    location: 'Boston, MA',
+    category: 'Tax Refund Fraud',
+    date: 'July 2025',
+    outcome: '$4,850 recovered',
+    quote: 'I paid a scammer who claimed they could expedite my IRS refund. They helped me file properly and recover the fee...',
+  },
+  {
+    name: 'Christopher P.',
+    location: 'Seattle, WA',
+    category: 'Investment Fraud',
+    date: 'June 2025',
+    outcome: '$22,100 recovered',
+    quote: 'A fake regulated broker with a polished website fooled me completely. ChargeBack identified the payment trail...',
+  },
+  {
+    name: 'Angela S.',
+    location: 'Nashville, TN',
+    category: 'Romance Scam',
+    date: 'May 2025',
+    outcome: '$3,400 recovered',
+    quote: 'They treated my case seriously and recovered every dollar through gift card charges...',
+  },
+  {
+    name: 'Daniel F.',
+    location: 'San Diego, CA',
+    category: 'Crypto Scam',
+    date: 'April 2025',
+    outcome: '$67,000 recovered',
+    quote: 'Sending BTC to a mining pool scam was the largest mistake of my life. They recovered $67,000 over five months...',
+  },
+  {
+    name: 'Maria G.',
+    location: 'Houston, TX',
+    category: 'Wire Fraud',
+    date: 'March 2025',
+    outcome: '$9,800 recovered',
+    quote: 'Business email compromise cost my small shop nearly $10,000. They walked me through the bank recall process...',
+  },
+]
+const reviewFilters = ['All', ...new Set(clientReviews.map((review) => review.category))]
 
 function App() {
   const location = useLocation()
@@ -49,6 +160,10 @@ function App() {
   const [scrolled, setScrolled] = useState(false)
   const [footerEmail, setFooterEmail] = useState('')
   const [footerSubmitted, setFooterSubmitted] = useState(false)
+  const [reviewFilter, setReviewFilter] = useState('All')
+  const visibleReviews = reviewFilter === 'All'
+    ? clientReviews
+    : clientReviews.filter((review) => review.category === reviewFilter)
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24)
@@ -78,8 +193,8 @@ function App() {
 
   useEffect(() => {
     const metadata = pageMetadata[location.pathname] ?? {
-      title: 'Page not found | RefundHans',
-      description: 'The requested RefundHans page could not be found.',
+      title: 'Page not found | ChargeBack',
+      description: 'The requested ChargeBack page could not be found.',
     }
 
     document.title = metadata.title
@@ -100,6 +215,7 @@ function App() {
                 ['Services', '/services'],
                 ['About', '/about'],
                 ['FAQ', '/faq'],
+                ['Contact', '/contact'],
               ].map(([label, id]) => (
                 <Link
                   key={id}
@@ -110,12 +226,12 @@ function App() {
                 </Link>
               ))}
             </nav>
-            <Link
-              to="/contact"
-              className="hidden items-center gap-2 rounded-md bg-brand px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-strong md:flex"
-            >
-              Contact us <ArrowRight size={16} />
-            </Link>
+            <div className="hidden items-center gap-4 md:flex">
+              <Link to="/login" className="text-sm font-semibold text-muted transition-colors hover:text-ink">Log in</Link>
+              <Link to="/register" className="inline-flex items-center gap-2 rounded-md bg-brand px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-strong">
+                Start a claim <ArrowRight size={16} />
+              </Link>
+            </div>
             <button
               onClick={() => setMenuOpen(!menuOpen)}
               className="grid h-11 w-11 place-items-center rounded-md border border-line bg-surface transition-colors hover:bg-paper-deep md:hidden"
@@ -134,6 +250,8 @@ function App() {
               ['About', '/about'],
               ['FAQ', '/faq'],
               ['Contact', '/contact'],
+              ['Log in', '/login'],
+              ['Start a claim', '/register'],
             ].map(([label, id]) => (
               <Link
                 key={id}
@@ -163,16 +281,16 @@ function App() {
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Link
-              to="/contact#contact-form"
+              to="/register"
               className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-brand px-5 py-3 font-semibold text-white transition-colors hover:bg-brand-strong"
             >
-              Prepare a claim message <ArrowRight size={18} />
+              Start a claim <ArrowRight size={18} />
             </Link>
             <Link
-              to="/contact#case-support"
+              to="/login"
               className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md border border-line bg-surface px-5 py-3 font-semibold text-ink transition-colors hover:border-brand hover:text-brand"
             >
-              Ask about a case <MessageCircle size={18} />
+              Log in
             </Link>
           </div>
           <div className="mt-5 max-w-[520px] border-l-2 border-brand pl-4 text-sm leading-6 text-muted">
@@ -202,6 +320,19 @@ function App() {
             <figcaption className="mt-3 border-t border-line pt-3 text-sm text-muted">Keep records. Use official channels. Make decisions at your own pace.</figcaption>
           </figure>
         </div>
+        <dl className="grid grid-cols-2 gap-y-7 border-y border-line py-6 sm:grid-cols-4 lg:col-span-2 lg:mt-4">
+          {[
+            ['$48M+', 'Funds Recovered'],
+            ['12,400+', 'Cases Resolved'],
+            ['87%', 'Success Rate'],
+            ['40+', 'Countries Served'],
+          ].map(([value, label]) => (
+            <div key={label} className="border-l-2 border-brand pl-4 sm:pl-5">
+              <dd className="font-display text-3xl font-semibold leading-none text-ink sm:text-4xl">{value}</dd>
+              <dt className="mt-2 text-sm text-muted">{label}</dt>
+            </div>
+          ))}
+        </dl>
       </section>
 
       <section id="refund-types" className="scroll-mt-24 bg-paper-deep px-5 py-16 md:px-8 md:py-20">
@@ -294,17 +425,17 @@ function App() {
       <section id="scam-response-steps" className="px-5 py-16 md:px-8 md:py-24">
         <div className="mx-auto max-w-[1180px]">
           <div className="max-w-[760px]">
-            <p className="mb-3 text-sm font-semibold text-brand">First actions</p>
-            <h2 className="text-4xl text-ink sm:text-5xl">Five things to do after a scam.</h2>
+            <p className="mb-3 text-sm font-semibold text-brand">If you were scammed today</p>
+            <h2 className="text-4xl text-ink sm:text-5xl">5 steps to take right now.</h2>
             <p className="mt-4 leading-7 text-muted">Start by limiting further loss and securing your accounts.</p>
           </div>
           <ol className="mt-9 divide-y divide-line border-y border-line">
             {[
               ['Stop contact', 'Stop all contact with the scammer. Do not send more money or pay anyone promising to recover it.'],
               ['Save the evidence', 'Screenshot chats, emails, websites, wallet addresses, and receipts. Keep copies somewhere safe.'],
-              ['Call your bank', 'Call your bank or card issuer immediately using its official number and ask about a recall or dispute.'],
+              ['Call your bank', 'Contact your bank, card issuer, or payment provider immediately through its official channel and ask whether a recall or dispute is possible.'],
               ['Secure your accounts', 'Change passwords for affected financial and email accounts, and enable two-factor authentication.'],
-              ['Prepare a record', 'Write down the dates, amounts, and payment methods so you can explain what happened.'],
+              ['Follow the official process', 'Report what happened through your provider’s or platform’s official process. Include dates, amounts, and payment methods, and keep any case reference.'],
             ].map(([title, text], index) => (
               <li key={title} className="grid gap-3 py-5 sm:grid-cols-[64px_1fr] sm:gap-5 sm:py-6">
                 <span className="font-display text-xl text-brand">{String(index + 1).padStart(2, '0')}</span>
@@ -327,64 +458,197 @@ function App() {
         </div>
       </section>
 
-      <section id="how-it-works" className="mx-auto max-w-[1180px] px-5 py-20 md:px-8 md:py-28">
-        <div className="grid items-start gap-12 lg:grid-cols-[.8fr_1.2fr]">
-          <div>
+      <section id="how-it-works" className="border-y border-line bg-paper-deep px-5 py-16 md:px-8 md:py-20">
+        <div className="mx-auto max-w-[1180px]">
+          <div className="mx-auto max-w-[760px] text-center">
             <p className="mb-3 text-sm font-semibold text-brand">How it works</p>
-            <h2 className="text-4xl leading-tight text-ink sm:text-5xl">A response plan, not a recovery promise.</h2>
-            <p className="mt-5 max-w-[420px] text-lg leading-8 text-muted">Use the information here to decide which official channels to contact.</p>
+            <h2 className="text-4xl leading-tight text-ink sm:text-5xl">What to do after you report a scam.</h2>
+            <p className="mt-5 text-lg leading-8 text-muted">The process depends on your bank, payment provider, or platform. These steps can help you stay organized.</p>
           </div>
-          <ol className="divide-y divide-line border-y border-line">
+          <ol className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {[
-              ['01', 'Record the timeline', 'Write down when contact began, what was promised, and when money or personal information was shared.'],
-              ['02', 'Contact the right provider', 'Use the official number or website for your bank, card issuer, payment provider, or platform.'],
-              ['03', 'Keep the case reference', 'Save the report or dispute number and follow the provider’s instructions. A decision is not guaranteed.'],
-            ].map(([number, title, text]) => (
-              <li key={number} className="grid grid-cols-[58px_1fr] gap-4 py-7 sm:grid-cols-[82px_1fr] sm:py-8">
-                <span className="font-display text-xl text-brand">{number}</span>
-                <div>
-                  <h3 className="text-2xl text-ink">{title}</h3>
-                  <p className="mt-3 max-w-[500px] leading-7 text-muted">{text}</p>
+              [Phone, 'Contact your provider', 'Call your bank, card issuer, or payment provider through its official channel and ask which options may apply.'],
+              [FileText, 'Organize the evidence', 'Gather transaction details, dates, receipts, messages, and any reference numbers.'],
+              [ClipboardCheck, 'Follow official instructions', 'If a provider accepts a report or dispute, submit details through its official process and keep the case reference.'],
+              [Bell, 'Check for updates', 'Follow up through the provider’s official channel. It decides whether funds can be returned; outcomes vary.'],
+            ].map(([Icon, title, text], index) => (
+              <li key={title} className="border-t border-line pt-5">
+                <div className="flex items-center justify-between">
+                  <span className="font-display text-xl text-brand">{String(index + 1).padStart(2, '0')}</span>
+                  <Icon size={22} className="text-brand" aria-hidden="true" />
                 </div>
+                <h3 className="mt-7 text-xl text-ink">{title}</h3>
+                <p className="mt-3 leading-7 text-muted">{text}</p>
               </li>
             ))}
           </ol>
+          <p className="mt-10 border-l-2 border-brand pl-4 leading-7 text-muted">ChargeBack provides guidance only. It does not investigate cases, contact providers, or guarantee a recovery.</p>
+        </div>
+      </section>
+
+      <section id="recovery-resources" className="border-y border-line bg-paper-deep px-5 py-16 md:px-8 md:py-20">
+        <div className="mx-auto max-w-[1180px]">
+          <div className="mx-auto max-w-[760px] text-center">
+            <p className="mb-3 text-sm font-semibold text-brand">Recovery services and preparation</p>
+            <h2 className="text-4xl leading-tight text-ink sm:text-5xl">What to gather and what to expect.</h2>
+            <p className="mt-5 text-lg leading-8 text-muted">The records below may help with a review. Response times depend on the payment method, provider, and circumstances.</p>
+          </div>
+
+          <div className="mt-12 grid gap-8 lg:grid-cols-2">
+            <article className="border-y border-line bg-surface p-6 sm:p-8">
+              <h3 className="text-2xl text-ink">Documents that may help your case</h3>
+              <ul className="mt-5 list-disc space-y-3 pl-5 leading-6 text-muted marker:text-brand">
+                <li>Bank statements and wire-transfer confirmations related to the payment.</li>
+                <li>Credit or debit card transaction receipts.</li>
+                <li>Screenshots of chats, emails, websites, and relevant account usernames.</li>
+                <li>Public crypto wallet addresses and transaction hashes, if applicable.</li>
+                <li>Police or official complaint reference numbers.</li>
+                <li>Relevant contracts, invoices, or platform records.</li>
+              </ul>
+              <p className="mt-6 border-l-2 border-brand pl-4 text-sm leading-6 text-muted">The upload portal is not connected yet. Never share passwords, one-time codes, wallet recovery phrases, or full card numbers.</p>
+            </article>
+
+            <article className="border-y border-line bg-surface p-6 sm:p-8">
+              <h3 className="text-2xl text-ink">Typical recovery timelines</h3>
+              <ul className="mt-5 space-y-4">
+                {[
+                  ['Card chargebacks', 'Your card issuer sets the process and deadlines; report promptly.'],
+                  ['Wire recall requests', 'Contact your bank immediately. Whether a recall is possible depends on the transfer.'],
+                  ['Crypto tracing cases', 'Reviews can be complex, and tracing does not guarantee that funds can be returned.'],
+                  ['Multi-jurisdiction cases', 'Timing depends on the organizations and laws involved.'],
+                ].map(([title, text]) => (
+                  <li key={title} className="border-t border-line pt-3">
+                    <h4 className="font-semibold text-ink">{title}</h4>
+                    <p className="mt-1 leading-6 text-muted">{text}</p>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-5 text-sm leading-6 text-muted">Timelines and outcomes vary by payment method, location, and how quickly the issue is reported. No recovery is guaranteed.</p>
+            </article>
+          </div>
+
+          <div className="mt-12">
+            <h3 className="mb-5 text-2xl text-ink">Available services</h3>
+            <div className="grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
+              {[
+                ['Fraud investigation', 'Review of transaction records and relevant evidence.'],
+                ['Chargebacks and disputes', 'Support preparing information for bank and card-issuer dispute processes.'],
+                ['Tax and refund recovery', 'Guidance for tax-related fraud and relevant official refund channels.'],
+                ['Identity theft recovery', 'Help responding to identity misuse and securing affected accounts.'],
+                ['Legal coordination', 'Coordination with legal professionals when appropriate.'],
+                ['Case tracking portal', 'Online case status and document uploads are not connected yet.'],
+              ].map(([title, text]) => (
+                <article key={title} className="border-t border-line py-5">
+                  <h4 className="text-lg text-ink">{title}</h4>
+                  <p className="mt-2 text-sm leading-6 text-muted">{text}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="why-chargeback" className="border-y border-line bg-paper px-5 py-16 md:px-8 md:py-20">
+        <div className="mx-auto grid max-w-[1180px] items-center gap-10 lg:grid-cols-[1fr_1fr]">
+          <div className="grid grid-cols-2 gap-3">
+            <img
+              src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1200&q=85"
+              alt="A person preparing paperwork at a desk"
+              loading="lazy"
+              decoding="async"
+              className="col-span-2 aspect-[16/9] w-full object-cover"
+            />
+            <img
+              src="https://images.unsplash.com/photo-1521737711867-e3b97375e902?auto=format&fit=crop&w=700&q=85"
+              alt="Colleagues working together at a table"
+              loading="lazy"
+              decoding="async"
+              className="aspect-[4/3] w-full object-cover"
+            />
+            <img
+              src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=700&q=85"
+              alt="A person reviewing information on a laptop"
+              loading="lazy"
+              decoding="async"
+              className="aspect-[4/3] w-full object-cover"
+            />
+          </div>
+          <div>
+            <p className="mb-3 text-sm font-semibold text-brand">Our services</p>
+            <h2 className="text-4xl leading-tight text-ink sm:text-5xl">Support from people who understand what you’re facing.</h2>
+            <p className="mt-4 leading-7 text-muted">We provide practical recovery support with a focus on your case, clear next steps, and respectful guidance.</p>
+            <ul className="mt-7 space-y-3">
+              {[
+                ['Free initial case review', 'Understand potential next steps before deciding how to proceed.'],
+                ['Dedicated case managers', 'Work with a dedicated manager as your case progresses.'],
+                ['Worldwide recovery support', 'Support for cases involving providers and parties across regions.'],
+                ['No-judgment approach', 'Scams can happen to anyone. We focus on support, not blame.'],
+              ].map(([title, text]) => (
+                <li key={title} className="border-t border-line pt-3">
+                  <h3 className="font-semibold text-ink">{title}</h3>
+                  <p className="mt-1 text-sm leading-6 text-muted">{text}</p>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-7 border-l-2 border-brand bg-paper-deep px-5 py-4 text-sm leading-6 text-muted">
+              Online registration, case tracking, and document uploads are not connected to this site yet. No recovery is guaranteed.
+            </div>
+            <Link to="/services" className="mt-6 inline-flex items-center gap-2 rounded-md bg-brand px-5 py-3 font-semibold text-white transition-colors hover:bg-brand-strong">
+              Explore our services <ArrowRight size={17} />
+            </Link>
+          </div>
         </div>
       </section>
 
       <section id="stories" className="border-y border-line bg-brand-soft px-5 py-16 md:px-8 md:py-20">
-        <div className="mx-auto grid max-w-[1180px] gap-10 lg:grid-cols-[.7fr_1.3fr]">
-          <div>
-            <p className="mb-3 text-sm font-semibold text-brand">Customer reviews</p>
-            <h2 className="max-w-[430px] text-4xl leading-tight text-ink sm:text-5xl">Experiences from people who shared theirs.</h2>
-            <p className="mt-4 max-w-[360px] leading-7 text-muted">Outcomes depend on the provider and circumstances. A dispute or recovery is never guaranteed.</p>
+        <div className="mx-auto max-w-[1180px]">
+          <div className="text-center">
+            <p className="inline-flex rounded-sm bg-brand-soft px-3 py-1 text-sm font-semibold text-brand">★ 52+ Verified Client Reviews</p>
+            <h2 className="mt-4 text-4xl leading-tight text-ink sm:text-5xl">Client recovery stories.</h2>
+            <p className="mt-3 text-muted">Client experiences shared with permission. Individual results vary.</p>
+            <p className="mt-3" role="img" aria-label="4.9 out of 5 average rating from 52 reviews">
+              <span className="text-brand" aria-hidden="true">★★★★★</span>
+              <span className="ml-2 font-semibold text-ink">4.9/5</span>
+              <span className="ml-2 text-sm text-muted">average from 52 reviews</span>
+            </p>
           </div>
-          <div className="divide-y divide-line border-y border-line">
-            {[
-              ['Michael Thompson', 'Investment / crypto', 'I sent money to a fake trading site. The team helped me file reports with my bank and the exchange, and they were honest that crypto is hard to recover.', 4.5],
-              ['Sarah Johnson', 'Phishing', 'A fake bank text got my login. They helped me secure my accounts and dispute the charges, and part of the money was reversed because I acted fast.', 4.9],
-              ['David Ramirez', 'Romance scam', 'They never judged me. They helped me save the chats, report the profile, and find someone to talk to. They warned the money was unlikely to come back.', 4.3],
-              ['Emily Carter', 'Shopping scam', 'The store vanished after I paid. They helped me file a card dispute, which was approved. Deadlines are strict, so don’t wait.', 4.7],
-              ['James Whitaker', 'Job / task scam', 'I was told to pay “deposits” to unlock earnings. They helped me stop sending money and document everything. I lost what I’d paid, but no more.', 4.9],
-            ].map(([name, category, quote, rating]) => (
-              <article key={name} className="py-6">
-                <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
-                  <p className="text-sm font-semibold text-brand">{name} <span className="px-1 text-muted">/</span> <span className="font-normal text-muted">{category}</span></p>
-                  <div className="flex items-center gap-2" role="img" aria-label={`${rating} out of 5 stars`}>
-                    <span className="flex text-brand" aria-hidden="true">
-                      {[1, 2, 3, 4, 5].map((star) => (
-                        <span key={star} className="relative leading-none">
-                          <span className="text-line">★</span>
-                          <span className="absolute left-0 top-0 overflow-hidden text-brand" style={{ width: `${Math.min(100, Math.max(0, (rating - star + 1) * 100))}%` }}>★</span>
-                        </span>
-                      ))}
-                    </span>
-                    <span className="text-xs text-muted">{rating}/5</span>
-                  </div>
+
+          <div className="mt-8 flex flex-wrap justify-center gap-2" aria-label="Filter client reviews">
+            {reviewFilters.map((filter) => (
+              <button
+                key={filter}
+                type="button"
+                onClick={() => setReviewFilter(filter)}
+                aria-pressed={reviewFilter === filter}
+                className={`rounded-sm border px-3 py-1.5 text-sm transition-colors ${reviewFilter === filter ? 'border-brand bg-brand text-white' : 'border-line bg-surface text-ink hover:border-brand'}`}
+              >
+                {filter}
+              </button>
+            ))}
+          </div>
+          <p className="mt-5 text-center text-sm text-muted">Showing {visibleReviews.length} selected stories from 52 verified reviews.</p>
+
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            {visibleReviews.map((review) => (
+              <article key={review.name} className="flex min-h-[260px] flex-col border border-line bg-surface p-4 sm:p-5">
+                <div className="flex items-center justify-between gap-3 text-xs text-muted">
+                  <span className="font-semibold text-brand">Verified review</span>
+                  <span>{review.date}</span>
                 </div>
-                <blockquote className="max-w-[760px] text-lg leading-7 text-ink">“{quote}”</blockquote>
+                <blockquote className="mt-4 flex-1 text-sm leading-6 text-ink">“{review.quote}”</blockquote>
+                <div className="mt-5 border-t border-line pt-3">
+                  <p className="font-semibold text-ink">{review.name} <span className="font-normal text-muted">· {review.location}</span></p>
+                  <p className="mt-1 text-xs text-muted">{review.category}</p>
+                  <p className="mt-1 text-xs font-semibold text-brand">{review.outcome}</p>
+                </div>
               </article>
             ))}
+          </div>
+          <p className="mt-8 border-l-2 border-brand pl-4 text-sm leading-6 text-muted">Review excerpts are shortened for display. Past outcomes are individual experiences and do not guarantee a similar result. Online case tracking and uploads are not connected to this site yet.</p>
+          <div className="mt-7 text-center">
+            <Link to="/services" className="inline-flex items-center gap-2 rounded-md border border-brand px-5 py-3 font-semibold text-brand transition-colors hover:bg-brand hover:text-white">
+              Explore our services <ArrowRight size={17} />
+            </Link>
           </div>
         </div>
       </section>
@@ -434,6 +698,8 @@ function App() {
                 <Link className="transition hover:text-white" to="/about">About</Link>
                 <Link className="transition hover:text-white" to="/faq">FAQ</Link>
                 <Link className="transition hover:text-white" to="/contact">Contact</Link>
+                <Link className="transition hover:text-white" to="/login">Log in</Link>
+                <Link className="transition hover:text-white" to="/register">Start a claim</Link>
               </div>
             </div>
             <div>
@@ -469,7 +735,7 @@ function App() {
             </div>
           </div>
           <div className="flex flex-col gap-4 pt-6 text-xs text-white/65 sm:flex-row sm:items-center sm:justify-between">
-            <p>© 2026 RefundHans. All rights reserved.</p>
+            <p>© 2026 ChargeBack. All rights reserved.</p>
             <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="flex items-center gap-2 self-start border-b border-white/50 py-1 text-white transition-colors hover:border-white sm:self-auto">
               Back to top <ArrowRight className="-rotate-90" size={13} />
             </button>

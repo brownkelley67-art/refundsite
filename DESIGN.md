@@ -1,8 +1,8 @@
-# RefundHans design direction
+# ChargeBack design direction
 
 ## Product and audience
 
-RefundHans provides plain-language guidance for people affected by online scams. The site should help visitors slow down, protect accounts, preserve evidence, and find official reporting or payment-dispute channels. It must not imply that funds can be recovered or that a case has been filed when no case system is connected.
+ChargeBack provides plain-language guidance for people affected by online scams. The site should help visitors slow down, protect accounts, preserve evidence, and find official reporting or payment-dispute channels. It must not imply that funds can be recovered or that a case has been filed when no case system is connected.
 
 ## Visual direction
 
@@ -24,4 +24,4 @@ The selected direction is **calm editorial**: quiet, readable, and non-alarmist 
 
 ## Assets and implementation notes
 
-No official logo, licensed brand font, product screenshots, or Open Graph image was supplied. The wordmark is typeset text; the favicon is a simple RefundHans monogram in the selected palette. The current stock images are externally hosted by Unsplash and should be replaced or self-hosted if the business needs image provenance, guaranteed availability, or tighter privacy controls.
+No official logo, licensed brand font, product screenshots, or Open Graph image was supplied. The wordmark is typeset text; the favicon is a simple ChargeBack monogram in the selected palette. The current stock images are externally hosted by Unsplash and should be replaced or self-hosted if the business needs image provenance, guaranteed availability, or tighter privacy controls.
