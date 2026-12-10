@@ -677,9 +677,6 @@ function App() {
                 </li>
               ))}
             </ul>
-            <div className="mt-7 border-l-2 border-brand bg-paper-deep px-5 py-4 text-sm leading-6 text-muted">
-              Account registration and case tracking are available. Claim filing and document uploads are not. No recovery is guaranteed.
-            </div>
             <Link to="/services" className="mt-6 inline-flex items-center gap-2 rounded-md bg-brand px-5 py-3 font-semibold text-white transition-colors hover:bg-brand-strong">
               Explore our services <ArrowRight size={17} />
             </Link>
