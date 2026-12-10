@@ -590,7 +590,6 @@ function App() {
                 <li>Police or official complaint reference numbers.</li>
                 <li>Relevant contracts, invoices, or platform records.</li>
               </ul>
-              <p className="mt-6 border-l-2 border-brand pl-4 text-sm leading-6 text-muted">The upload portal is not connected yet. Never share passwords, one-time codes, wallet recovery phrases, or full card numbers.</p>
             </article>
 
             <article className="border-y border-line bg-surface p-6 sm:p-8">
