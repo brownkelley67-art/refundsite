@@ -504,9 +504,6 @@ function App() {
               </article>
             ))}
           </div>
-          <div className="mt-6 border-l-2 border-brand bg-surface px-5 py-4 text-sm leading-6 text-muted">
-            Contact your bank or payment provider promptly through its official channel. Be cautious of anyone promising recovery for an upfront fee.
-          </div>
         </div>
       </section>
 
