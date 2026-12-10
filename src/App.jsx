@@ -4,16 +4,24 @@ import {
   Bell,
   ClipboardCheck,
   FileText,
+  LogOut,
   Menu,
   Phone,
   X,
 } from 'lucide-react'
-import { Link, useLocation } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
+import AdminDashboard from './AdminDashboard.jsx'
+import LoadingIndicator, { FullScreenLoader } from './LoadingIndicator.jsx'
 import SitePage from './Pages.jsx'
+import ReviewCard from './ReviewCard.jsx'
+import { clientReviews, reviewFilters } from './reviews.js'
+
+const apiBaseUrl = (import.meta.env.VITE_API_BASE_URL ?? '').replace(/\/$/, '')
 
 function Logo({ light = false }) {
   return (
-    <Link to="/" className={`font-display text-2xl font-semibold tracking-tight ${light ? 'text-white' : 'text-ink'}`} aria-label="ChargeBack home">
+    <Link to="/" className={`inline-flex items-center gap-2 font-display text-2xl font-semibold tracking-tight ${light ? 'text-white' : 'text-ink'}`} aria-label="ChargeBack home">
+      <img src="/logo-mark.png" alt="" className="h-8 w-9 shrink-0 object-contain" />
       ChargeBack
     </Link>
   )
@@ -32,6 +40,10 @@ const pageMetadata = {
     title: 'About | ChargeBack',
     description: 'Learn what ChargeBack offers people affected by online scams and what the service cannot do.',
   },
+  '/reviews': {
+    title: 'Client reviews | ChargeBack',
+    description: 'Read selected client review excerpts. Individual experiences and outcomes vary.',
+  },
   '/how-it-works': {
     title: 'How it works | ChargeBack',
     description: 'A practical response plan for documenting a scam, contacting providers, and keeping case references.',
@@ -46,124 +58,98 @@ const pageMetadata = {
   },
   '/register': {
     title: 'Register | ChargeBack',
-    description: 'Preview the ChargeBack registration flow. Accounts and claim submissions are not connected.',
+    description: 'Create a ChargeBack account to submit and track case records.',
   },
   '/login': {
     title: 'Log in | ChargeBack',
-    description: 'Preview the ChargeBack login flow. Authentication and case tracking are not connected.',
+    description: 'Sign in to view and manage your case records.',
+  },
+  '/dashboard': {
+    title: 'Dashboard | ChargeBack',
+    description: 'View your account profile and practical scam-response guidance.',
+  },
+  '/staff/console': {
+    title: 'Staff Console | ChargeBack',
+    description: 'Private staff submission review panel.',
   },
 }
 
-const clientReviews = [
-  {
-    name: 'Michael R.',
-    location: 'Chicago, IL',
-    category: 'Crypto Scam',
-    date: 'January 2026',
-    outcome: '$28,500 recovered',
-    quote: 'I lost $34,000 to a fake crypto trading platform. I was embarrassed and almost did not report it. ChargeBack traced the wallet activity...',
-  },
-  {
-    name: 'Sarah T.',
-    location: 'Austin, TX',
-    category: 'Investment Fraud',
-    date: 'December 2025',
-    outcome: '$12,000 recovered',
-    quote: 'My bank kept telling me the wire was final. This team filed the right disputes and got most of my money back. They were professional and patient...',
-  },
-  {
-    name: 'David K.',
-    location: 'Portland, OR',
-    category: 'Romance Scam',
-    date: 'November 2025',
-    outcome: '$8,750 recovered',
-    quote: 'I sent money to someone I met online over eight months. I thought it was gone forever.',
-  },
-  {
-    name: 'Patricia L.',
-    location: 'Miami, FL',
-    category: 'Phishing',
-    date: 'February 2026',
-    outcome: '$6,200 recovered',
-    quote: 'Someone cloned my bank login and drained two accounts before I noticed. ChargeBack helped me document everything...',
-  },
-  {
-    name: 'Robert H.',
-    location: 'Denver, CO',
-    category: 'Forex Scam',
-    date: 'October 2025',
-    outcome: '$41,000 recovered',
-    quote: 'A broker promised guaranteed forex returns. I invested my retirement savings. They built a full evidence file...',
-  },
-  {
-    name: 'Jennifer W.',
-    location: 'Atlanta, GA',
-    category: 'Pig Butchering',
-    date: 'September 2025',
-    outcome: '$19,300 recovered',
-    quote: 'It started on WhatsApp and moved to a fake investment app. I was ashamed to tell my family. The team handled it discreetly...',
-  },
-  {
-    name: 'Thomas B.',
-    location: 'Phoenix, AZ',
-    category: 'Crypto Scam',
-    date: 'August 2025',
-    outcome: '$15,600 recovered',
-    quote: 'It took longer than expected, but they were honest about timelines from day one. They recovered $15,600 from a rug-pull project...',
-  },
-  {
-    name: 'Linda M.',
-    location: 'Boston, MA',
-    category: 'Tax Refund Fraud',
-    date: 'July 2025',
-    outcome: '$4,850 recovered',
-    quote: 'I paid a scammer who claimed they could expedite my IRS refund. They helped me file properly and recover the fee...',
-  },
-  {
-    name: 'Christopher P.',
-    location: 'Seattle, WA',
-    category: 'Investment Fraud',
-    date: 'June 2025',
-    outcome: '$22,100 recovered',
-    quote: 'A fake regulated broker with a polished website fooled me completely. ChargeBack identified the payment trail...',
-  },
-  {
-    name: 'Angela S.',
-    location: 'Nashville, TN',
-    category: 'Romance Scam',
-    date: 'May 2025',
-    outcome: '$3,400 recovered',
-    quote: 'They treated my case seriously and recovered every dollar through gift card charges...',
-  },
-  {
-    name: 'Daniel F.',
-    location: 'San Diego, CA',
-    category: 'Crypto Scam',
-    date: 'April 2025',
-    outcome: '$67,000 recovered',
-    quote: 'Sending BTC to a mining pool scam was the largest mistake of my life. They recovered $67,000 over five months...',
-  },
-  {
-    name: 'Maria G.',
-    location: 'Houston, TX',
-    category: 'Wire Fraud',
-    date: 'March 2025',
-    outcome: '$9,800 recovered',
-    quote: 'Business email compromise cost my small shop nearly $10,000. They walked me through the bank recall process...',
-  },
-]
-const reviewFilters = ['All', ...new Set(clientReviews.map((review) => review.category))]
-
 function App() {
   const location = useLocation()
+  const navigate = useNavigate()
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const [session, setSession] = useState({ pathname: null, user: null })
+  const [sessionLoaderPath, setSessionLoaderPath] = useState(null)
+  const [isSigningOut, setIsSigningOut] = useState(false)
+  const [signOutError, setSignOutError] = useState('')
   const [footerEmail, setFooterEmail] = useState('')
   const [footerSubmitted, setFooterSubmitted] = useState(false)
   const [reviewFilter, setReviewFilter] = useState('All')
+  const sessionIsCurrent = session.pathname === location.pathname
+  const signedInUser = sessionIsCurrent ? session.user : null
+  const isCheckingSession = !sessionIsCurrent
+  const showSessionLoader = isCheckingSession && sessionLoaderPath === location.pathname
+  const userDisplayName = signedInUser?.firstName || signedInUser?.username || signedInUser?.email || 'Account'
   const visibleReviews = reviewFilter === 'All'
     ? clientReviews
     : clientReviews.filter((review) => review.category === reviewFilter)
+
+  useEffect(() => {
+    if (!isCheckingSession) return undefined
+    const path = location.pathname
+    const timer = window.setTimeout(() => setSessionLoaderPath(path), 120)
+    return () => window.clearTimeout(timer)
+  }, [isCheckingSession, location.pathname])
+
+  const handleHeaderSignOut = async () => {
+    setIsSigningOut(true)
+    setSignOutError('')
+    try {
+      const response = await fetch(`${apiBaseUrl}/api/auth/logout`, { method: 'POST' })
+      if (!response.ok) {
+        const result = await response.json()
+        setSignOutError(result.error || 'We could not sign you out. Please try again.')
+        return
+      }
+      setSession({ pathname: '/login', user: null })
+      setMenuOpen(false)
+      navigate('/login', { replace: true })
+    } catch {
+      setSignOutError('We could not reach the account service. Please try again.')
+    } finally {
+      setIsSigningOut(false)
+    }
+  }
+
+  useEffect(() => {
+    let active = true
+    const handleAccountSessionUpdated = (event) => {
+      if (active && event.detail) {
+        setSession({ pathname: location.pathname, user: event.detail })
+      }
+    }
+
+    window.addEventListener('account-session-updated', handleAccountSessionUpdated)
+
+    fetch(`${apiBaseUrl}/api/auth/me`)
+      .then(async (response) => {
+        if (response.status === 401) {
+          if (active) setSession({ pathname: location.pathname, user: null })
+          return
+        }
+        const result = await response.json()
+        if (active) setSession({ pathname: location.pathname, user: response.ok ? result.user : null })
+      })
+      .catch(() => {
+        if (active) setSession({ pathname: location.pathname, user: null })
+      })
+
+    return () => {
+      active = false
+      window.removeEventListener('account-session-updated', handleAccountSessionUpdated)
+    }
+  }, [location.pathname])
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24)
@@ -192,15 +178,67 @@ function App() {
   }, [location.pathname, location.hash])
 
   useEffect(() => {
-    const metadata = pageMetadata[location.pathname] ?? {
-      title: 'Page not found | ChargeBack',
-      description: 'The requested ChargeBack page could not be found.',
+    if (
+      location.pathname !== '/'
+      || !('IntersectionObserver' in window)
+      || window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) return undefined
+
+    const targets = [...document.querySelectorAll('[data-scroll-reveal], [data-scroll-image]')]
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return
+        const isImage = entry.target.hasAttribute('data-scroll-image')
+        entry.target.classList.remove(isImage ? 'scroll-image-pending' : 'scroll-reveal-pending')
+        entry.target.classList.add(isImage ? 'scroll-image-visible' : 'scroll-reveal-visible')
+        observer.unobserve(entry.target)
+      })
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' })
+
+    targets.forEach((target) => {
+      const bounds = target.getBoundingClientRect()
+      const isImage = target.hasAttribute('data-scroll-image')
+      if (bounds.top < window.innerHeight && bounds.bottom > 0) {
+        target.classList.add(isImage ? 'scroll-image-visible' : 'scroll-reveal-visible')
+      } else {
+        target.classList.add(isImage ? 'scroll-image-pending' : 'scroll-reveal-pending')
+        observer.observe(target)
+      }
+    })
+
+    return () => {
+      observer.disconnect()
+      targets.forEach((target) => {
+        target.classList.remove(
+          'scroll-reveal-pending',
+          'scroll-reveal-visible',
+          'scroll-image-pending',
+          'scroll-image-visible',
+        )
+      })
     }
+  }, [location.pathname])
+
+  useEffect(() => {
+    const metadata = pageMetadata[location.pathname]
+      ?? (location.pathname.startsWith('/dashboard/') ? pageMetadata['/dashboard'] : null)
+      ?? {
+        title: 'Page not found | ChargeBack',
+        description: 'The requested ChargeBack page could not be found.',
+      }
 
     document.title = metadata.title
     document.querySelector('meta[name="description"]')?.setAttribute('content', metadata.description)
     document.querySelector('meta[property="og:title"]')?.setAttribute('content', metadata.title)
     document.querySelector('meta[property="og:description"]')?.setAttribute('content', metadata.description)
+    if (location.pathname === '/staff/console') {
+      const robotsMeta = document.createElement('meta')
+      robotsMeta.name = 'robots'
+      robotsMeta.content = 'noindex, nofollow'
+      document.head.append(robotsMeta)
+      return () => robotsMeta.remove()
+    }
+    return undefined
   }, [location.pathname])
 
   return (
@@ -209,49 +247,97 @@ function App() {
         <div className="mx-auto max-w-[1180px] px-5 md:px-8">
           <div className={`flex items-center justify-between transition-all duration-300 ${scrolled ? 'py-3' : 'py-5'}`}>
             <Logo />
-            <nav className="hidden items-center gap-7 md:flex" aria-label="Primary navigation">
+            <nav className="hidden items-center gap-5 lg:flex" aria-label="Primary navigation">
               {[
                 ['How it works', '/how-it-works'],
                 ['Services', '/services'],
                 ['About', '/about'],
+                ['Reviews', '/reviews'],
+                ...(signedInUser ? [['Dashboard', '/dashboard']] : []),
                 ['FAQ', '/faq'],
                 ['Contact', '/contact'],
               ].map(([label, id]) => (
                 <Link
                   key={id}
                   to={id}
-                  className={`border-b-2 py-2 text-sm transition ${location.pathname === id ? 'border-brand text-ink' : 'border-transparent text-muted hover:border-line hover:text-ink'}`}
+                  className={`border-b-2 py-2 text-sm transition ${location.pathname === id || (id === '/dashboard' && location.pathname.startsWith('/dashboard/')) ? 'border-brand text-ink' : 'border-transparent text-muted hover:border-line hover:text-ink'}`}
                 >
                   {label}
                 </Link>
               ))}
             </nav>
-            <div className="hidden items-center gap-4 md:flex">
-              <Link to="/login" className="text-sm font-semibold text-muted transition-colors hover:text-ink">Log in</Link>
-              <Link to="/register" className="inline-flex items-center gap-2 rounded-md bg-brand px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-strong">
-                Start a claim <ArrowRight size={16} />
-              </Link>
+            <div className="hidden items-center gap-4 lg:flex">
+              {isCheckingSession ? (
+                <LoadingIndicator label="Checking account…" className="text-sm text-muted" />
+              ) : signedInUser ? (
+                <Link to="/dashboard" className="text-sm font-semibold text-muted transition-colors hover:text-ink" aria-label={`Signed in as ${userDisplayName}`}>
+                  {userDisplayName}
+                </Link>
+              ) : (
+                <Link to="/login" className="text-sm font-semibold text-muted transition-colors hover:text-ink">Log in</Link>
+              )}
+              {signedInUser && (
+                <button
+                  type="button"
+                  onClick={handleHeaderSignOut}
+                  disabled={isSigningOut}
+                  aria-label="Sign out"
+                  title="Sign out"
+                  className="grid h-10 w-10 place-items-center rounded-md border border-line bg-surface text-ink transition-colors hover:border-brand hover:text-brand disabled:cursor-wait disabled:opacity-60"
+                >
+                  <LogOut size={18} aria-hidden="true" />
+                </button>
+              )}
+              {signedInUser ? (
+                <Link to="/dashboard#new-case" className="inline-flex items-center gap-2 rounded-md bg-brand px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-strong">
+                  New case <ArrowRight size={16} />
+                </Link>
+              ) : (
+                <Link to="/register" className="inline-flex items-center gap-2 rounded-md bg-brand px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-strong">
+                  Start a claim <ArrowRight size={16} />
+                </Link>
+              )}
             </div>
-            <button
-              onClick={() => setMenuOpen(!menuOpen)}
-              className="grid h-11 w-11 place-items-center rounded-md border border-line bg-surface transition-colors hover:bg-paper-deep md:hidden"
-              aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-              aria-expanded={menuOpen}
-            >
-              {menuOpen ? <X size={20} /> : <Menu size={20} />}
-            </button>
+            <div className="flex items-center gap-2 lg:hidden">
+              {signedInUser && (
+                <button
+                  type="button"
+                  onClick={handleHeaderSignOut}
+                  disabled={isSigningOut}
+                  aria-label="Sign out"
+                  title="Sign out"
+                  className="grid h-11 w-11 place-items-center rounded-md border border-line bg-surface text-ink transition-colors hover:border-brand hover:text-brand disabled:cursor-wait disabled:opacity-60"
+                >
+                  <LogOut size={18} aria-hidden="true" />
+                </button>
+              )}
+              <button
+                onClick={() => setMenuOpen(!menuOpen)}
+                className="grid h-11 w-11 place-items-center rounded-md border border-line bg-surface transition-colors hover:bg-paper-deep"
+                aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+                aria-expanded={menuOpen}
+              >
+                {menuOpen ? <X size={20} /> : <Menu size={20} />}
+              </button>
+            </div>
           </div>
         </div>
+        {signOutError && <p role="alert" className="mx-auto max-w-[1180px] px-5 pb-3 text-sm font-semibold text-brand md:px-8">{signOutError}</p>}
         {menuOpen && (
-          <nav className="mx-5 border-y border-line bg-surface p-3 md:hidden" aria-label="Mobile navigation">
+          <nav className="mx-5 border-y border-line bg-surface p-3 lg:hidden" aria-label="Mobile navigation">
             {[
               ['How it works', '/how-it-works'],
               ['Services', '/services'],
               ['About', '/about'],
+              ['Reviews', '/reviews'],
+              ...(signedInUser ? [['Dashboard', '/dashboard']] : []),
               ['FAQ', '/faq'],
               ['Contact', '/contact'],
-              ['Log in', '/login'],
-              ['Start a claim', '/register'],
+              ...(isCheckingSession
+                ? []
+                : signedInUser
+                  ? [[userDisplayName, '/dashboard'], ['New case', '/dashboard#new-case']]
+                  : [['Log in', '/login'], ['Start a claim', '/register']]),
             ].map(([label, id]) => (
               <Link
                 key={id}
@@ -266,9 +352,13 @@ function App() {
         )}
       </header>
 
-      {location.pathname === '/' ? (
+      {showSessionLoader && <FullScreenLoader label="Checking your account…" />}
+
+      {location.pathname === '/staff/console' ? (
+        <AdminDashboard />
+      ) : location.pathname === '/' ? (
         <>
-      <section className="mx-auto grid max-w-[1180px] items-center gap-10 px-5 pb-16 pt-8 md:px-8 lg:grid-cols-[1.02fr_.98fr] lg:pb-24 lg:pt-12">
+      <section data-scroll-reveal className="mx-auto grid max-w-[1180px] items-center gap-10 px-5 pb-16 pt-8 md:px-8 lg:grid-cols-[1.02fr_.98fr] lg:pb-24 lg:pt-12">
         <div className="relative z-10 max-w-[650px]">
           <div className="mb-5 text-sm font-semibold text-brand">
             Guidance after an online scam
@@ -293,16 +383,14 @@ function App() {
               Log in
             </Link>
           </div>
-          <div className="mt-5 max-w-[520px] border-l-2 border-brand pl-4 text-sm leading-6 text-muted">
-            Never share passwords, one-time codes, or wallet recovery phrases.
-          </div>
         </div>
 
         <div className="relative mx-auto w-full max-w-[560px] lg:mx-0 lg:ml-auto">
           <figure>
             <div className="grid grid-cols-2 gap-3">
-              <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1400&q=85" alt="A person reviewing paperwork at a desk" className="col-span-2 aspect-[16/9] w-full object-cover" />
+              <img data-scroll-image src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1400&q=85" alt="A person reviewing paperwork at a desk" className="col-span-2 aspect-[16/9] w-full object-cover" />
               <img
+                data-scroll-image
                 src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=700&q=85"
                 alt="A person working at a laptop"
                 loading="lazy"
@@ -310,6 +398,7 @@ function App() {
                 className="aspect-[4/3] w-full object-cover"
               />
               <img
+                data-scroll-image
                 src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=700&q=85"
                 alt="A customer making a card payment"
                 loading="lazy"
@@ -335,7 +424,7 @@ function App() {
         </dl>
       </section>
 
-      <section id="refund-types" className="scroll-mt-24 bg-paper-deep px-5 py-16 md:px-8 md:py-20">
+      <section data-scroll-reveal id="refund-types" className="scroll-mt-24 bg-paper-deep px-5 py-16 md:px-8 md:py-20">
         <div className="mx-auto grid max-w-[1180px] gap-10 md:grid-cols-[.8fr_1.2fr]">
           <div>
             <p className="mb-3 text-sm font-semibold text-brand">Start here</p>
@@ -360,7 +449,7 @@ function App() {
         </div>
       </section>
 
-      <section className="border-y border-line px-5 py-16 md:px-8 md:py-20">
+      <section data-scroll-reveal className="border-y border-line px-5 py-16 md:px-8 md:py-20">
         <div className="mx-auto grid max-w-[1180px] gap-10 md:grid-cols-[.8fr_1.2fr]">
           <div>
             <p className="mb-3 text-sm font-semibold text-brand">What we offer</p>
@@ -386,7 +475,7 @@ function App() {
         </div>
       </section>
 
-      <section id="scams-we-help-with" className="bg-paper-deep px-5 py-16 md:px-8 md:py-20">
+      <section data-scroll-reveal id="scams-we-help-with" className="bg-paper-deep px-5 py-16 md:px-8 md:py-20">
         <div className="mx-auto max-w-[1180px]">
           <div className="mb-9 grid gap-5 md:grid-cols-[1fr_.7fr] md:items-end">
             <div>
@@ -422,7 +511,7 @@ function App() {
         </div>
       </section>
 
-      <section id="scam-response-steps" className="px-5 py-16 md:px-8 md:py-24">
+      <section data-scroll-reveal id="scam-response-steps" className="px-5 py-16 md:px-8 md:py-24">
         <div className="mx-auto max-w-[1180px]">
           <div className="max-w-[760px]">
             <p className="mb-3 text-sm font-semibold text-brand">If you were scammed today</p>
@@ -449,7 +538,7 @@ function App() {
           <div className="mt-8 flex flex-col gap-5 border-y border-line bg-paper-deep px-5 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-7">
             <div>
               <h3 className="text-xl text-ink">Preparing a claim message?</h3>
-              <p className="mt-2 max-w-[650px] leading-6 text-muted">The contact form is a preview and does not send or save messages. Never include passwords, one-time codes, or wallet recovery phrases.</p>
+              <p className="mt-2 max-w-[650px] leading-6 text-muted">Use the contact form to send a message for support review. Never include passwords, one-time codes, or wallet recovery phrases.</p>
             </div>
             <Link to="/contact#contact-form" className="inline-flex shrink-0 items-center justify-center gap-2 rounded-md bg-brand px-5 py-3 font-semibold text-white transition-colors hover:bg-brand-strong">
               Open contact form <ArrowRight size={17} />
@@ -458,7 +547,7 @@ function App() {
         </div>
       </section>
 
-      <section id="how-it-works" className="border-y border-line bg-paper-deep px-5 py-16 md:px-8 md:py-20">
+      <section data-scroll-reveal id="how-it-works" className="border-y border-line bg-paper-deep px-5 py-16 md:px-8 md:py-20">
         <div className="mx-auto max-w-[1180px]">
           <div className="mx-auto max-w-[760px] text-center">
             <p className="mb-3 text-sm font-semibold text-brand">How it works</p>
@@ -486,7 +575,7 @@ function App() {
         </div>
       </section>
 
-      <section id="recovery-resources" className="border-y border-line bg-paper-deep px-5 py-16 md:px-8 md:py-20">
+      <section data-scroll-reveal id="recovery-resources" className="border-y border-line bg-paper-deep px-5 py-16 md:px-8 md:py-20">
         <div className="mx-auto max-w-[1180px]">
           <div className="mx-auto max-w-[760px] text-center">
             <p className="mb-3 text-sm font-semibold text-brand">Recovery services and preparation</p>
@@ -536,7 +625,7 @@ function App() {
                 ['Tax and refund recovery', 'Guidance for tax-related fraud and relevant official refund channels.'],
                 ['Identity theft recovery', 'Help responding to identity misuse and securing affected accounts.'],
                 ['Legal coordination', 'Coordination with legal professionals when appropriate.'],
-                ['Case tracking portal', 'Online case status and document uploads are not connected yet.'],
+                ['Case tracking portal', 'Submit a case record and follow its status from your account dashboard. Document uploads are not available.'],
               ].map(([title, text]) => (
                 <article key={title} className="border-t border-line py-5">
                   <h4 className="text-lg text-ink">{title}</h4>
@@ -548,10 +637,11 @@ function App() {
         </div>
       </section>
 
-      <section id="why-chargeback" className="border-y border-line bg-paper px-5 py-16 md:px-8 md:py-20">
+      <section data-scroll-reveal id="why-chargeback" className="border-y border-line bg-paper px-5 py-16 md:px-8 md:py-20">
         <div className="mx-auto grid max-w-[1180px] items-center gap-10 lg:grid-cols-[1fr_1fr]">
           <div className="grid grid-cols-2 gap-3">
             <img
+              data-scroll-image
               src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1200&q=85"
               alt="A person preparing paperwork at a desk"
               loading="lazy"
@@ -559,13 +649,15 @@ function App() {
               className="col-span-2 aspect-[16/9] w-full object-cover"
             />
             <img
-              src="https://images.unsplash.com/photo-1521737711867-e3b97375e902?auto=format&fit=crop&w=700&q=85"
+              data-scroll-image
+              src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=700&q=85"
               alt="Colleagues working together at a table"
               loading="lazy"
               decoding="async"
               className="aspect-[4/3] w-full object-cover"
             />
             <img
+              data-scroll-image
               src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=700&q=85"
               alt="A person reviewing information on a laptop"
               loading="lazy"
@@ -591,7 +683,7 @@ function App() {
               ))}
             </ul>
             <div className="mt-7 border-l-2 border-brand bg-paper-deep px-5 py-4 text-sm leading-6 text-muted">
-              Online registration, case tracking, and document uploads are not connected to this site yet. No recovery is guaranteed.
+              Account registration and case tracking are available. Claim filing and document uploads are not. No recovery is guaranteed.
             </div>
             <Link to="/services" className="mt-6 inline-flex items-center gap-2 rounded-md bg-brand px-5 py-3 font-semibold text-white transition-colors hover:bg-brand-strong">
               Explore our services <ArrowRight size={17} />
@@ -600,7 +692,7 @@ function App() {
         </div>
       </section>
 
-      <section id="stories" className="border-y border-line bg-brand-soft px-5 py-16 md:px-8 md:py-20">
+      <section data-scroll-reveal id="stories" className="border-y border-line bg-brand-soft px-5 py-16 md:px-8 md:py-20">
         <div className="mx-auto max-w-[1180px]">
           <div className="text-center">
             <p className="inline-flex rounded-sm bg-brand-soft px-3 py-1 text-sm font-semibold text-brand">★ 52+ Verified Client Reviews</p>
@@ -630,22 +722,14 @@ function App() {
 
           <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {visibleReviews.map((review) => (
-              <article key={review.name} className="flex min-h-[260px] flex-col border border-line bg-surface p-4 sm:p-5">
-                <div className="flex items-center justify-between gap-3 text-xs text-muted">
-                  <span className="font-semibold text-brand">Verified review</span>
-                  <span>{review.date}</span>
-                </div>
-                <blockquote className="mt-4 flex-1 text-sm leading-6 text-ink">“{review.quote}”</blockquote>
-                <div className="mt-5 border-t border-line pt-3">
-                  <p className="font-semibold text-ink">{review.name} <span className="font-normal text-muted">· {review.location}</span></p>
-                  <p className="mt-1 text-xs text-muted">{review.category}</p>
-                  <p className="mt-1 text-xs font-semibold text-brand">{review.outcome}</p>
-                </div>
-              </article>
+              <ReviewCard key={review.name} review={review} />
             ))}
           </div>
-          <p className="mt-8 border-l-2 border-brand pl-4 text-sm leading-6 text-muted">Review excerpts are shortened for display. Past outcomes are individual experiences and do not guarantee a similar result. Online case tracking and uploads are not connected to this site yet.</p>
+          <p className="mt-8 border-l-2 border-brand pl-4 text-sm leading-6 text-muted">Review excerpts are shortened for display. Past outcomes are individual experiences and do not guarantee a similar result. Document uploads are not available on this site.</p>
           <div className="mt-7 text-center">
+            <Link to="/reviews" className="mr-3 inline-flex items-center gap-2 rounded-md border border-brand px-5 py-3 font-semibold text-brand transition-colors hover:bg-brand hover:text-white">
+              Read all reviews <ArrowRight size={17} />
+            </Link>
             <Link to="/services" className="inline-flex items-center gap-2 rounded-md border border-brand px-5 py-3 font-semibold text-brand transition-colors hover:bg-brand hover:text-white">
               Explore our services <ArrowRight size={17} />
             </Link>
@@ -653,7 +737,7 @@ function App() {
         </div>
       </section>
 
-      <section className="px-5 py-16 md:px-8 md:py-20">
+      <section data-scroll-reveal className="px-5 py-16 md:px-8 md:py-20">
         <div className="mx-auto flex max-w-[1180px] flex-col items-start justify-between gap-8 border-y border-line py-9 md:flex-row md:items-center">
           <div>
             <p className="text-sm font-semibold text-brand">Next step</p>
@@ -680,7 +764,7 @@ function App() {
                 <Link className="transition hover:text-white" to="/how-it-works">How it works</Link>
                 <Link className="transition hover:text-white" to="/services">Services</Link>
                 <Link className="transition hover:text-white" to="/#refund-types">What to do first</Link>
-                <Link className="transition hover:text-white" to="/#stories">Customer reviews</Link>
+                <Link className="transition hover:text-white" to="/reviews">Customer reviews</Link>
               </div>
             </div>
             <div>
@@ -697,6 +781,7 @@ function App() {
               <div className="flex flex-col gap-3 text-sm text-white/75">
                 <Link className="transition hover:text-white" to="/about">About</Link>
                 <Link className="transition hover:text-white" to="/faq">FAQ</Link>
+                <Link className="transition hover:text-white" to="/dashboard">Dashboard</Link>
                 <Link className="transition hover:text-white" to="/contact">Contact</Link>
                 <Link className="transition hover:text-white" to="/login">Log in</Link>
                 <Link className="transition hover:text-white" to="/register">Start a claim</Link>

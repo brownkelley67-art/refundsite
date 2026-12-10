@@ -38,6 +38,49 @@ body {
   margin: 0;
 }
 
+body.fullscreen-loading footer {
+  display: none;
+}
+
+[data-scroll-reveal].scroll-reveal-pending {
+  opacity: 0;
+  transform: translate3d(0, 1.5rem, 0);
+}
+
+[data-scroll-reveal].scroll-reveal-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition: opacity 650ms ease, transform 650ms cubic-bezier(0.2, 0.65, 0.3, 1);
+}
+
+[data-scroll-image].scroll-image-pending {
+  opacity: 0;
+  transform: scale(0.96);
+}
+
+[data-scroll-image].scroll-image-visible {
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity 700ms ease, transform 700ms cubic-bezier(0.2, 0.65, 0.3, 1);
+}
+
+.kyc-validation-attempted :is(input, select, textarea):invalid:not([type="checkbox"]):not([type="file"]),
+.kyc-validation-attempted :is(input, select, textarea)[aria-invalid="true"] {
+  border-color: #b42318 !important;
+  background-color: #fff5f5 !important;
+  box-shadow: 0 0 0 1px #b42318;
+}
+
+.kyc-validation-attempted label:has(input[type="file"]:invalid),
+.kyc-validation-attempted label:has(input[type="file"][aria-invalid="true"]),
+.kyc-validation-attempted label:has(input[type="checkbox"]:invalid),
+.kyc-validation-attempted label:has(input[type="checkbox"][aria-invalid="true"]) {
+  outline: 2px solid #b42318;
+  outline-offset: 2px;
+  border-radius: 0.375rem;
+  background-color: #fff5f5;
+}
+
 button,
 input,
 textarea {
@@ -53,6 +96,7 @@ a:focus-visible,
 button:focus-visible,
 input:focus-visible,
 textarea:focus-visible,
+label:focus-visible,
 summary:focus-visible {
   outline: 3px solid var(--color-brand);
   outline-offset: 3px;
@@ -80,5 +124,13 @@ blockquote {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+
+  [data-scroll-reveal].scroll-reveal-pending,
+  [data-scroll-reveal].scroll-reveal-visible,
+  [data-scroll-image].scroll-image-pending,
+  [data-scroll-image].scroll-image-visible {
+    opacity: 1;
+    transform: none;
   }
 }
