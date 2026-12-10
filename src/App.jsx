@@ -717,7 +717,6 @@ function App() {
               <ReviewCard key={review.name} review={review} />
             ))}
           </div>
-          <p className="mt-8 border-l-2 border-brand pl-4 text-sm leading-6 text-muted">Review excerpts are shortened for display. Past outcomes are individual experiences and do not guarantee a similar result. Document uploads are not available on this site.</p>
           <div className="mt-7 text-center">
             <Link to="/reviews" className="mr-3 inline-flex items-center gap-2 rounded-md border border-brand px-5 py-3 font-semibold text-brand transition-colors hover:bg-brand hover:text-white">
               Read all reviews <ArrowRight size={17} />

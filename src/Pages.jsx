@@ -314,7 +314,6 @@ function ReviewsPage() {
             <ReviewCard key={review.name} review={review} />
           ))}
         </div>
-        <p className="mt-8 border-l-2 border-brand pl-4 text-sm leading-6 text-muted">Review excerpts are shortened for display. Past outcomes are individual experiences and do not guarantee a similar result. Document uploads are not available on this site.</p>
       </section>
       <PageCta title="Need practical guidance for your next step?" link="/how-it-works" label="Read how it works" />
     </>
