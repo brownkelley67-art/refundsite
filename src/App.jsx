@@ -406,7 +406,6 @@ function App() {
                 className="aspect-[4/3] w-full object-cover"
               />
             </div>
-            <figcaption className="mt-3 border-t border-line pt-3 text-sm text-muted">Keep records. Use official channels. Make decisions at your own pace.</figcaption>
           </figure>
         </div>
         <dl className="grid grid-cols-2 gap-y-7 border-y border-line py-6 sm:grid-cols-4 lg:col-span-2 lg:mt-4">
